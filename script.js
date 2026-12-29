@@ -17,3 +17,22 @@ produtos.forEach(function(produto) {
     </div>
   `;    
 })
+
+document.getElementById("btn-pagar").addEventListener("click", async function () {
+  const botao = document.getElementById("btn-pagar");
+  botao.disabled = true;
+  botao.textContent = "Abrindo pagamento...";
+
+  const resposta = await fetch("/.netlify/functions/criar-pagamento", {
+    method: "POST",
+  });
+  const dados = await resposta.json();
+
+  if (dados.link) {
+    window.location.href = dados.link;
+  } else {
+    alert("Erro: " + dados.erro);
+    botao.disabled = false;
+    botao.textContent = "Pagar teste R$ 10";
+  }
+});
